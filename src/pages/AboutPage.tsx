@@ -2,15 +2,17 @@ import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
-import {LinkButton} from '../components/ui/Button';
+import {Button, LinkButton} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {ABOUT_CONTENT} from '../content/about';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {ROUTE_SEGMENTS} from '../utils/routes';
 
 export function AboutPage() {
   const {locale, dir, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const content = ABOUT_CONTENT[locale];
   const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
@@ -172,14 +174,22 @@ export function AboutPage() {
                     </p>
                   </div>
                   <div>
-                    <LinkButton
-                      to={target}
-                      variant={model.actionType === 'project' ? 'primary' : 'outline'}
-                      size="md"
-                    >
-                      <span>{model.actionLabel}</span>
-                      <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </LinkButton>
+                    {model.actionType === 'project' ? (
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="md"
+                        onClick={() => openQuickOrder({kind: 'general'})}
+                      >
+                        <span>{t.quickOrder.ctaHeader}</span>
+                        <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </Button>
+                    ) : (
+                      <LinkButton to={target} variant="outline" size="md">
+                        <span>{model.actionLabel}</span>
+                        <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </LinkButton>
+                    )}
                   </div>
                 </div>
               );

@@ -3,7 +3,7 @@ import {useMemo, useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
-import {Button, LinkButton} from '../components/ui/Button';
+import {Button} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {getServiceBySlug} from '../content/services';
@@ -16,14 +16,15 @@ import {
   SIZE_OPTIONS,
   SOLUTIONS,
 } from '../content/solutions';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {cn} from '../utils/cn';
 import {ROUTE_SEGMENTS} from '../utils/routes';
 
 export function SolutionsPage() {
-  const {locale, dir, t, to} = useLocale();
+  const {locale, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const [searchParams] = useSearchParams();
-  const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   const initialIndustry = searchParams.get('industry') as IndustryId | null;
   const validInitialIndustry = INDUSTRY_OPTIONS.some((i) => i.id === initialIndustry)
@@ -87,126 +88,90 @@ export function SolutionsPage() {
         </Container>
       </section>
 
-      {/* Filters Section */}
-      <section className="border-b border-[var(--nt-border)] bg-[var(--nt-bg)] py-8">
-        <Container className="space-y-6">
-          {/* Industry Filter */}
-          <div className="space-y-2.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--nt-text-muted)]">
-              {t.pages.solutions.filterIndustry}
-            </p>
-            <div className="flex flex-wrap gap-2">
+      {/* Compact Filters Section */}
+      <section className="border-b border-[var(--nt-border)] bg-[var(--nt-bg)] py-6">
+        <Container className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedIndustry('all')}
+              className={cn(
+                'min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
+                selectedIndustry === 'all'
+                  ? 'bg-[#176BCE] text-white border-[#176BCE]'
+                  : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
+              )}
+            >
+              {t.pages.solutions.allIndustries}
+            </button>
+            {INDUSTRY_OPTIONS.map((industry) => (
               <button
+                key={industry.id}
                 type="button"
-                onClick={() => setSelectedIndustry('all')}
+                onClick={() => setSelectedIndustry(industry.id)}
                 className={cn(
                   'min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
-                  selectedIndustry === 'all'
+                  selectedIndustry === industry.id
                     ? 'bg-[#176BCE] text-white border-[#176BCE]'
                     : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
                 )}
               >
-                {t.pages.solutions.allIndustries}
+                {industry.content[locale].name}
               </button>
-              {INDUSTRY_OPTIONS.map((industry) => (
-                <button
-                  key={industry.id}
-                  type="button"
-                  onClick={() => setSelectedIndustry(industry.id)}
-                  className={cn(
-                    'min-h-[40px] rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
-                    selectedIndustry === industry.id
-                      ? 'bg-[#176BCE] text-white border-[#176BCE]'
-                      : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                  )}
-                >
-                  {industry.content[locale].name}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {/* Business Function Filter */}
-            <div className="space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--nt-text-muted)]">
-                {t.pages.solutions.filterFunction}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedFunction('all')}
-                  className={cn(
-                    'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
-                    selectedFunction === 'all'
-                      ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                      : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                  )}
-                >
-                  {t.pages.solutions.allFunctions}
-                </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="solutions-function-filter"
+                className="text-xs font-semibold text-[var(--nt-text-muted)] whitespace-nowrap"
+              >
+                {t.pages.solutions.filterFunction}:
+              </label>
+              <select
+                id="solutions-function-filter"
+                value={selectedFunction}
+                onChange={(e) => setSelectedFunction(e.target.value as FunctionId | 'all')}
+                className="min-h-[40px] rounded-lg border border-[var(--nt-border-strong)] bg-[var(--nt-surface)] px-3 py-1.5 text-xs font-medium text-[var(--nt-text)] focus:border-[#176BCE] focus:outline-none"
+              >
+                <option value="all">{t.pages.solutions.allFunctions}</option>
                 {FUNCTION_OPTIONS.map((fn) => (
-                  <button
-                    key={fn.id}
-                    type="button"
-                    onClick={() => setSelectedFunction(fn.id)}
-                    className={cn(
-                      'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
-                      selectedFunction === fn.id
-                        ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                        : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                    )}
-                  >
+                  <option key={fn.id} value={fn.id}>
                     {fn.label[locale]}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </select>
             </div>
 
-            {/* Business Size Filter */}
-            <div className="space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--nt-text-muted)]">
-                {t.pages.solutions.filterSize}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedSize('all')}
-                  className={cn(
-                    'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
-                    selectedSize === 'all'
-                      ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                      : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                  )}
-                >
-                  {t.pages.solutions.allSizes}
-                </button>
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="solutions-size-filter"
+                className="text-xs font-semibold text-[var(--nt-text-muted)] whitespace-nowrap"
+              >
+                {t.pages.solutions.filterSize}:
+              </label>
+              <select
+                id="solutions-size-filter"
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value as BusinessSizeId | 'all')}
+                className="min-h-[40px] rounded-lg border border-[var(--nt-border-strong)] bg-[var(--nt-surface)] px-3 py-1.5 text-xs font-medium text-[var(--nt-text)] focus:border-[#176BCE] focus:outline-none"
+              >
+                <option value="all">{t.pages.solutions.allSizes}</option>
                 {SIZE_OPTIONS.map((size) => (
-                  <button
-                    key={size.id}
-                    type="button"
-                    onClick={() => setSelectedSize(size.id)}
-                    className={cn(
-                      'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border',
-                      selectedSize === size.id
-                        ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                        : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                    )}
-                  >
+                  <option key={size.id} value={size.id}>
                     {size.label[locale]}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </select>
             </div>
-          </div>
 
-          {hasFilters && (
-            <div>
+            {hasFilters && (
               <Button variant="ghost" size="sm" onClick={resetFilters}>
                 {t.actions.clearFilters}
               </Button>
-            </div>
-          )}
+            )}
+          </div>
         </Container>
       </section>
 
@@ -308,14 +273,22 @@ export function SolutionsPage() {
                         </div>
                       </div>
 
-                      <LinkButton
-                        to={`${to(ROUTE_SEGMENTS.contact)}?service=${item.relatedServiceSlugs[0] || ''}`}
-                        variant="outline"
+                      <Button
+                        type="button"
+                        variant="primary"
                         size="sm"
+                        onClick={() =>
+                          openQuickOrder({
+                            kind: 'service',
+                            slug: item.relatedServiceSlugs[0],
+                            title: copy.title,
+                            priceLabel: industryLabels,
+                            whatsappMessage: `${t.consent.floatingWhatsappPortfolioPrefix} ${copy.title}`,
+                          })
+                        }
                       >
-                        <span>{t.pages.solutions.requestSolutionCta}</span>
-                        <ArrowIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      </LinkButton>
+                        {t.quickOrder.ctaSimilar}
+                      </Button>
                     </div>
                   </article>
                 );

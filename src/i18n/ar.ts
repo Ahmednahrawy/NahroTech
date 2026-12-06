@@ -411,6 +411,9 @@ export const ar: TranslationDictionary = {
     ctaHeader: 'اطلب الآن',
     ctaCard: 'اطلب الآن',
     ctaService: 'اطلب الخدمة',
+    ctaSimilar: 'اطلب مشابهاً',
+    copySummaryLabel: 'نسخ تفاصيل الطلب',
+    copiedLabel: 'تم النسخ!',
     modalTitleProduct: 'طلب منتج سريع',
     modalTitleService: 'طلب خدمة سريع',
     modalTitleGeneral: 'تقديم طلب سريع',
@@ -434,7 +437,7 @@ export const ar: TranslationDictionary = {
       'شكراً لك! وصلنا طلبك وسنتواصل معك قريباً لتأكيد التسليم أو الخطوة التالية.',
     notConfiguredTitle: 'يلزم تفعيل مفتاح استقبال الطلبات',
     notConfiguredBody:
-      'خدمة الإرسال الآلي غير مفعلة بعد في هذه المعاينة. يمكنك إرسال الطلب مباشرة عبر واتساب أو صفحة تواصل معنا.',
+      'خدمة الإرسال الآلي غير مفعلة بعد في هذه المعاينة. يمكنك نسخ ملخص الطلب أو إرساله عبر واتساب أو البريد.',
     validation: {
       itemRequired: 'يرجى اختيار المنتج أو الخدمة المطلوبة.',
       nameRequired: 'يرجى كتابة الاسم (حرفان على الأقل).',

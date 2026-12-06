@@ -3,13 +3,14 @@ import {useState} from 'react';
 import {Link, useParams} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
-import {LinkButton} from '../components/ui/Button';
+import {Button, LinkButton} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {LightboxModal} from '../components/ui/LightboxModal';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {absoluteMediaUrl, siteConfig} from '../config/site';
 import {getPortfolioBySlug} from '../content/portfolio';
 import {getServiceBySlug} from '../content/services';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {ROUTE_SEGMENTS} from '../utils/routes';
 import {NotFoundPage} from './NotFoundPage';
@@ -17,6 +18,7 @@ import {NotFoundPage} from './NotFoundPage';
 export function CaseStudyDetailPage() {
   const {slug} = useParams<{slug: string}>();
   const {locale, dir, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const item = getPortfolioBySlug(slug);
 
@@ -82,14 +84,23 @@ export function CaseStudyDetailPage() {
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3">
-                <LinkButton
-                  to={`${to(ROUTE_SEGMENTS.contact)}?service=${item.serviceSlug}`}
+                <Button
+                  type="button"
                   variant="primary"
                   size="md"
+                  onClick={() =>
+                    openQuickOrder({
+                      kind: 'service',
+                      slug: item.serviceSlug,
+                      title: copy.title,
+                      priceLabel: service?.content[locale].title,
+                      whatsappMessage: `${t.consent.floatingWhatsappPortfolioPrefix} ${copy.title}`,
+                    })
+                  }
                 >
                   <span>{t.pages.portfolio.caseStudy.requestSimilarCta}</span>
                   <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </LinkButton>
+                </Button>
                 {service && (
                   <LinkButton
                     to={to(`${ROUTE_SEGMENTS.services}/${service.slug}`)}
@@ -197,13 +208,22 @@ export function CaseStudyDetailPage() {
                     {service.content[locale].title}
                   </Link>
                 </div>
-                <LinkButton
-                  to={`${to(ROUTE_SEGMENTS.contact)}?service=${item.serviceSlug}`}
+                <Button
+                  type="button"
                   variant="primary"
                   size="md"
+                  onClick={() =>
+                    openQuickOrder({
+                      kind: 'service',
+                      slug: item.serviceSlug,
+                      title: copy.title,
+                      priceLabel: service.content[locale].title,
+                      whatsappMessage: `${t.consent.floatingWhatsappPortfolioPrefix} ${copy.title}`,
+                    })
+                  }
                 >
                   {t.pages.portfolio.caseStudy.requestSimilarCta}
-                </LinkButton>
+                </Button>
               </div>
             )}
           </div>

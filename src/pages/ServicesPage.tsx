@@ -90,6 +90,7 @@ function ServiceCard({service}: {service: ServiceItem}) {
 
 export function ServicesPage() {
   const {locale, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const primaryServices = SERVICES.filter((s) => s.tier === 'primary');
   const additionalServices = SERVICES.filter((s) => s.tier === 'additional');
 
@@ -171,9 +172,14 @@ export function ServicesPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <LinkButton to={to(ROUTE_SEGMENTS.contact)} variant="primary" size="md">
-                {t.actions.startProject}
-              </LinkButton>
+              <Button
+                type="button"
+                variant="primary"
+                size="md"
+                onClick={() => openQuickOrder({kind: 'general'})}
+              >
+                {t.quickOrder.ctaHeader}
+              </Button>
               <LinkButton
                 to={`${to(ROUTE_SEGMENTS.contact)}?intent=consultation`}
                 variant="outline"

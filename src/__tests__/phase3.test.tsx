@@ -367,12 +367,13 @@ describe('Phase 3 Business Presentation', () => {
       target: {value: 'Multi-branch Excel copy needed'},
     });
 
-    // Without key, reports not_configured honestly
+    // Without key, reports not_configured honestly + exposes Copy Order Details helper
     fireEvent.click(within(dialog).getByRole('button', {name: 'Confirm Order Request'}));
     await waitFor(() => {
       expect(
         within(dialog).getByText(/Direct delivery key not configured yet/i),
       ).toBeInTheDocument();
+      expect(within(dialog).getByRole('button', {name: 'Copy Order Details'})).toBeInTheDocument();
     });
 
     // Mock successful submission and verify payload + success confirmation
@@ -408,5 +409,35 @@ describe('Phase 3 Business Presentation', () => {
     expect(screen.getByLabelText(/Project or Inquiry Description/i)).toHaveValue(
       'I would like to inquire about the digital product: SME Inventory & Cash-Flow Control Workbook',
     );
+  });
+
+  it('triggers QuickOrderModal cleanly from Portfolio cards and CaseStudyDetail CTAs', () => {
+    const portfolioView = render(
+      <MemoryRouter initialEntries={['/en/portfolio']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByLabelText(/Service:/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Technology:/i)).toBeInTheDocument();
+
+    const firstOrderSimilar = screen.getAllByRole('button', {name: 'Order Similar'})[0];
+    fireEvent.click(firstOrderSimilar);
+    let dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('heading', {name: 'Quick Service Order'})).toBeInTheDocument();
+    portfolioView.unmount();
+
+    const caseStudyView = render(
+      <MemoryRouter initialEntries={['/en/portfolio/retail-margin-stock-bi-architecture']}>
+        <App />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getAllByRole('button', {name: /Request a Similar Project/i})[0]);
+    dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('heading', {name: 'Quick Service Order'})).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(/Retail Margin & Multi-Branch Stock BI Architecture/i),
+    ).toBeInTheDocument();
+    caseStudyView.unmount();
   });
 });

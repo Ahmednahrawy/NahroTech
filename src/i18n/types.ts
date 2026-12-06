@@ -312,6 +312,9 @@ export interface TranslationDictionary {
     ctaHeader: string;
     ctaCard: string;
     ctaService: string;
+    ctaSimilar: string;
+    copySummaryLabel: string;
+    copiedLabel: string;
     modalTitleProduct: string;
     modalTitleService: string;
     modalTitleGeneral: string;

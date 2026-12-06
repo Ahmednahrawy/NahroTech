@@ -1,4 +1,4 @@
-import {AlertCircle, CheckCircle2, MessageSquare, ShoppingBag, X} from 'lucide-react';
+import {AlertCircle, Check, CheckCircle2, Copy, MessageSquare, ShoppingBag, X} from 'lucide-react';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {buildWhatsAppUrl, siteConfig} from '../config/site';
@@ -44,6 +44,7 @@ export function QuickOrderModal() {
     'idle' | 'submitting' | 'success' | 'not_configured' | 'error'
   >('idle');
   const [errorDetail, setErrorDetail] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const catalogOptions = useMemo(() => {
     const productOptions = PRODUCTS.filter((p) => p.readyForSale).map((p) => ({
@@ -77,6 +78,7 @@ export function QuickOrderModal() {
     setErrors({});
     setStatus('idle');
     setErrorDetail('');
+    setCopied(false);
     setNote('');
 
     const focusTimer = window.setTimeout(() => {
@@ -416,17 +418,35 @@ export function QuickOrderModal() {
                     className="h-4 w-4 text-[var(--nt-warning)] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     <p className="font-bold">{copy.notConfiguredTitle}</p>
                     <p>{copy.notConfiguredBody}</p>
-                    {siteConfig.contactEmail && (
-                      <a
-                        href={`mailto:${siteConfig.contactEmail}`}
-                        className="inline-block font-semibold underline"
+                    <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard?.writeText(personalizedWhatsappText).then(() => {
+                            setCopied(true);
+                          });
+                        }}
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--nt-border-strong)] bg-[var(--nt-surface)] px-3 py-1 text-xs font-semibold text-[var(--nt-text)] hover:border-[#176BCE] cursor-pointer transition-colors"
                       >
-                        {siteConfig.contactEmail}
-                      </a>
-                    )}
+                        {copied ? (
+                          <Check className="h-3.5 w-3.5 text-[var(--nt-success)] shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>{copied ? copy.copiedLabel : copy.copySummaryLabel}</span>
+                      </button>
+                      {siteConfig.contactEmail && (
+                        <a
+                          href={`mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(displayTitle)}&body=${encodeURIComponent(personalizedWhatsappText)}`}
+                          className="inline-block font-semibold underline"
+                        >
+                          {siteConfig.contactEmail}
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               )}

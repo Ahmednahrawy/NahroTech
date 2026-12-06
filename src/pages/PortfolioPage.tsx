@@ -10,12 +10,14 @@ import {MediaFrame} from '../components/ui/MediaFrame';
 import {PORTFOLIO_ITEMS} from '../content/portfolio';
 import {SERVICES, getServiceBySlug} from '../content/services';
 import {INDUSTRY_OPTIONS, IndustryId} from '../content/solutions';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {cn} from '../utils/cn';
 import {ROUTE_SEGMENTS} from '../utils/routes';
 
 export function PortfolioPage() {
   const {locale, dir, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   const [industryFilter, setIndustryFilter] = useState<IndustryId | 'all'>('all');
@@ -88,126 +90,90 @@ export function PortfolioPage() {
         </Container>
       </section>
 
-      {/* Filters */}
-      <section className="border-b border-[var(--nt-border)] bg-[var(--nt-bg)] py-7">
-        <Container className="space-y-5">
-          <div className="grid gap-5 lg:grid-cols-3">
-            {/* Industry */}
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--nt-text-muted)]">
-                {t.pages.portfolio.filterIndustry}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIndustryFilter('all')}
-                  className={cn(
-                    'min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
-                    industryFilter === 'all'
-                      ? 'bg-[#176BCE] text-white border-[#176BCE]'
-                      : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                  )}
-                >
-                  {t.pages.portfolio.allOption}
-                </button>
-                {INDUSTRY_OPTIONS.map((ind) => (
-                  <button
-                    key={ind.id}
-                    type="button"
-                    onClick={() => setIndustryFilter(ind.id)}
-                    className={cn(
-                      'min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
-                      industryFilter === ind.id
-                        ? 'bg-[#176BCE] text-white border-[#176BCE]'
-                        : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                    )}
-                  >
-                    {ind.content[locale].name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Service */}
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--nt-text-muted)]">
-                {t.pages.portfolio.filterService}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setServiceFilter('all')}
-                  className={cn(
-                    'min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
-                    serviceFilter === 'all'
-                      ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                      : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                  )}
-                >
-                  {t.pages.portfolio.allOption}
-                </button>
-                {usedServices.map((srv) => (
-                  <button
-                    key={srv.slug}
-                    type="button"
-                    onClick={() => setServiceFilter(srv.slug)}
-                    className={cn(
-                      'min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
-                      serviceFilter === srv.slug
-                        ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                        : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                    )}
-                  >
-                    {srv.content[locale].shortTitle}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Technology */}
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--nt-text-muted)]">
-                {t.pages.portfolio.filterTechnology}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setTechFilter('all')}
-                  className={cn(
-                    'min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
-                    techFilter === 'all'
-                      ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                      : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                  )}
-                >
-                  {t.pages.portfolio.allOption}
-                </button>
-                {technologies.map((tech) => (
-                  <button
-                    key={tech}
-                    type="button"
-                    onClick={() => setTechFilter(tech)}
-                    className={cn(
-                      'min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
-                      techFilter === tech
-                        ? 'bg-[#101B35] text-white border-[#101B35] dark:bg-[#16C7D9] dark:text-[#091122] dark:border-[#16C7D9]'
-                        : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
-                    )}
-                  >
-                    {tech}
-                  </button>
-                ))}
-              </div>
-            </div>
+      {/* Compact Filters */}
+      <section className="border-b border-[var(--nt-border)] bg-[var(--nt-bg)] py-6">
+        <Container className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIndustryFilter('all')}
+              className={cn(
+                'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
+                industryFilter === 'all'
+                  ? 'bg-[#176BCE] text-white border-[#176BCE]'
+                  : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
+              )}
+            >
+              {t.pages.portfolio.allOption}
+            </button>
+            {INDUSTRY_OPTIONS.map((ind) => (
+              <button
+                key={ind.id}
+                type="button"
+                onClick={() => setIndustryFilter(ind.id)}
+                className={cn(
+                  'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer',
+                  industryFilter === ind.id
+                    ? 'bg-[#176BCE] text-white border-[#176BCE]'
+                    : 'bg-[var(--nt-surface)] text-[var(--nt-text-secondary)] border-[var(--nt-border)] hover:text-[var(--nt-text)]',
+                )}
+              >
+                {ind.content[locale].name}
+              </button>
+            ))}
           </div>
 
-          {hasFilters && (
-            <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="portfolio-service-filter"
+                className="text-xs font-semibold text-[var(--nt-text-muted)] whitespace-nowrap"
+              >
+                {t.pages.portfolio.filterService}:
+              </label>
+              <select
+                id="portfolio-service-filter"
+                value={serviceFilter}
+                onChange={(e) => setServiceFilter(e.target.value)}
+                className="min-h-[40px] rounded-lg border border-[var(--nt-border-strong)] bg-[var(--nt-surface)] px-3 py-1.5 text-xs font-medium text-[var(--nt-text)] focus:border-[#176BCE] focus:outline-none"
+              >
+                <option value="all">{t.pages.portfolio.allOption}</option>
+                {usedServices.map((srv) => (
+                  <option key={srv.slug} value={srv.slug}>
+                    {srv.content[locale].shortTitle}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="portfolio-tech-filter"
+                className="text-xs font-semibold text-[var(--nt-text-muted)] whitespace-nowrap"
+              >
+                {t.pages.portfolio.filterTechnology}:
+              </label>
+              <select
+                id="portfolio-tech-filter"
+                value={techFilter}
+                onChange={(e) => setTechFilter(e.target.value)}
+                className="min-h-[40px] rounded-lg border border-[var(--nt-border-strong)] bg-[var(--nt-surface)] px-3 py-1.5 text-xs font-medium text-[var(--nt-text)] focus:border-[#176BCE] focus:outline-none"
+              >
+                <option value="all">{t.pages.portfolio.allOption}</option>
+                {technologies.map((tech) => (
+                  <option key={tech} value={tech}>
+                    {tech}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {hasFilters && (
               <Button variant="ghost" size="sm" onClick={resetFilters}>
                 {t.actions.clearFilters}
               </Button>
-            </div>
-          )}
+            )}
+          </div>
         </Container>
       </section>
 
@@ -284,15 +250,33 @@ export function PortfolioPage() {
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-4 border-t border-[var(--nt-border)] flex flex-col gap-3">
+                    <div className="px-6 pb-6 pt-4 border-t border-[var(--nt-border)] space-y-3">
                       <p className="text-xs text-[var(--nt-text-muted)]">{techText}</p>
-                      <Link
-                        to={to(`${ROUTE_SEGMENTS.portfolio}/${item.slug}`)}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline"
-                      >
-                        <span>{t.pages.portfolio.viewCaseStudy}</span>
-                        <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </Link>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <Button
+                          type="button"
+                          variant="primary"
+                          size="sm"
+                          onClick={() =>
+                            openQuickOrder({
+                              kind: 'service',
+                              slug: item.serviceSlug,
+                              title: copy.title,
+                              priceLabel: service?.content[locale].shortTitle,
+                              whatsappMessage: `${t.consent.floatingWhatsappPortfolioPrefix} ${copy.title}`,
+                            })
+                          }
+                        >
+                          {t.quickOrder.ctaSimilar}
+                        </Button>
+                        <Link
+                          to={to(`${ROUTE_SEGMENTS.portfolio}/${item.slug}`)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline whitespace-nowrap"
+                        >
+                          <span>{t.pages.portfolio.viewCaseStudy}</span>
+                          <ArrowIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 );

@@ -412,6 +412,9 @@ export const en: TranslationDictionary = {
     ctaHeader: 'Order Now',
     ctaCard: 'Order Now',
     ctaService: 'Order Service',
+    ctaSimilar: 'Order Similar',
+    copySummaryLabel: 'Copy Order Details',
+    copiedLabel: 'Copied!',
     modalTitleProduct: 'Quick Product Order',
     modalTitleService: 'Quick Service Order',
     modalTitleGeneral: 'Place a Quick Order',
@@ -435,7 +438,7 @@ export const en: TranslationDictionary = {
       'Thank you! We received your order details and will reach out shortly to confirm delivery or next steps.',
     notConfiguredTitle: 'Direct delivery key not configured yet',
     notConfiguredBody:
-      'Automated email forwarding is not active yet in this preview. Please use WhatsApp or the Contact page direct details to complete your order.',
+      'Automated email forwarding is not active yet in this preview. Copy your order summary below or send via WhatsApp / email.',
     validation: {
       itemRequired: 'Please choose a product or service to order.',
       nameRequired: 'Please enter your name (at least 2 characters).',
