@@ -156,10 +156,13 @@ describe('Phase 4 Integrations & SEO', () => {
     expect(jsonLdScripts[0].textContent).toContain('CreativeWork');
   });
 
-  it('publishes Google AdMob app-ads.txt at the public root', () => {
-    const appAdsPath = path.resolve(process.cwd(), 'public/app-ads.txt');
-    expect(fs.existsSync(appAdsPath)).toBe(true);
-    const content = fs.readFileSync(appAdsPath, 'utf-8').trim();
-    expect(content).toBe('google.com, pub-3848859675993622, DIRECT, f08c47fec0942fa0');
+  it('publishes Google AdMob app-ads.txt at the public root and localized /ar and /en paths', () => {
+    const expectedLine = 'google.com, pub-3848859675993622, DIRECT, f08c47fec0942fa0';
+    for (const relPath of ['public/app-ads.txt', 'public/ar/app-ads.txt', 'public/en/app-ads.txt']) {
+      const appAdsPath = path.resolve(process.cwd(), relPath);
+      expect(fs.existsSync(appAdsPath)).toBe(true);
+      const content = fs.readFileSync(appAdsPath, 'utf-8').trim();
+      expect(content).toBe(expectedLine);
+    }
   });
 });
