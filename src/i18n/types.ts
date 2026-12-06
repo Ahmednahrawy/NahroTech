@@ -63,6 +63,11 @@ export interface TranslationDictionary {
       eyebrow: string;
       headline: string;
       subheadline: string;
+      howItWorks: Array<{
+        step: string;
+        title: string;
+        detail: string;
+      }>;
       heroShowcase: {
         regionLabel: string;
         serviceTypeLabel: string;
@@ -302,5 +307,36 @@ export interface TranslationDictionary {
     emailLabel: string;
     whatsappDefaultMessage: string;
     copyright: string;
+  };
+  quickOrder: {
+    ctaHeader: string;
+    ctaCard: string;
+    ctaService: string;
+    modalTitleProduct: string;
+    modalTitleService: string;
+    modalTitleGeneral: string;
+    modalSubtitle: string;
+    itemLabel: string;
+    selectItemLabel: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    contactLabel: string;
+    contactPlaceholder: string;
+    noteLabel: string;
+    notePlaceholder: string;
+    submitLabel: string;
+    submittingLabel: string;
+    whatsappButton: string;
+    fullFormLink: string;
+    closeLabel: string;
+    successTitle: string;
+    successBody: string;
+    notConfiguredTitle: string;
+    notConfiguredBody: string;
+    validation: {
+      itemRequired: string;
+      nameRequired: string;
+      contactInvalid: string;
+    };
   };
 }

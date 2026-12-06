@@ -4,7 +4,7 @@ import {Link, useParams} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {ServiceIcon} from '../components/ServiceIcon';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
-import {LinkButton} from '../components/ui/Button';
+import {Button, LinkButton} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {LightboxModal} from '../components/ui/LightboxModal';
 import {MediaFrame} from '../components/ui/MediaFrame';
@@ -12,6 +12,7 @@ import {absoluteMediaUrl, buildWhatsAppUrl, siteConfig} from '../config/site';
 import {PORTFOLIO_ITEMS} from '../content/portfolio';
 import {PRODUCTS} from '../content/products';
 import {getServiceBySlug} from '../content/services';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {trackServiceView, trackWhatsAppClick} from '../services/analytics';
 import {ROUTE_SEGMENTS} from '../utils/routes';
@@ -20,6 +21,7 @@ import {NotFoundPage} from './NotFoundPage';
 export function ServiceDetailPage() {
   const {slug} = useParams<{slug: string}>();
   const {locale, dir, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const service = getServiceBySlug(slug);
 
@@ -98,13 +100,28 @@ export function ServiceDetailPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="lg"
+                  onClick={() =>
+                    openQuickOrder({
+                      kind: 'service',
+                      slug: service.slug,
+                      title: copy.title,
+                      whatsappMessage: copy.whatsappMessage,
+                    })
+                  }
+                >
+                  <span>{t.quickOrder.ctaService}</span>
+                  <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Button>
                 <LinkButton
                   to={`${to(ROUTE_SEGMENTS.contact)}?service=${service.slug}`}
-                  variant="primary"
+                  variant="outline"
                   size="lg"
                 >
                   <span>{t.pages.services.detail.requestServiceCta}</span>
-                  <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </LinkButton>
                 <LinkButton
                   to={`${to(ROUTE_SEGMENTS.contact)}?intent=consultation&service=${service.slug}`}

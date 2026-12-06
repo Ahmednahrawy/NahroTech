@@ -3,15 +3,17 @@ import {Link} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {ServiceIcon} from '../components/ServiceIcon';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
-import {LinkButton} from '../components/ui/Button';
+import {Button, LinkButton} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {SERVICES, ServiceItem} from '../content/services';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {ROUTE_SEGMENTS} from '../utils/routes';
 
 function ServiceCard({service}: {service: ServiceItem}) {
   const {locale, dir, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
   const copy = service.content[locale];
 
@@ -58,7 +60,22 @@ function ServiceCard({service}: {service: ServiceItem}) {
         </div>
       </div>
 
-      <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[var(--nt-border)] flex items-center justify-between gap-3">
+      <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[var(--nt-border)] flex flex-wrap items-center justify-between gap-3">
+        <Button
+          type="button"
+          variant="primary"
+          size="sm"
+          onClick={() =>
+            openQuickOrder({
+              kind: 'service',
+              slug: service.slug,
+              title: copy.title,
+              whatsappMessage: copy.whatsappMessage,
+            })
+          }
+        >
+          {t.quickOrder.ctaService}
+        </Button>
         <Link
           to={to(`${ROUTE_SEGMENTS.services}/${service.slug}`)}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline"

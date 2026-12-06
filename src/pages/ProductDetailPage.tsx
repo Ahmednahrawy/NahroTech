@@ -3,12 +3,13 @@ import {useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
-import {LinkButton} from '../components/ui/Button';
+import {Button, LinkButton} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {LightboxModal} from '../components/ui/LightboxModal';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {absoluteMediaUrl, buildWhatsAppUrl, siteConfig} from '../config/site';
 import {PRODUCT_CATEGORIES, getProductBySlug} from '../content/products';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {trackProductView, trackWhatsAppClick} from '../services/analytics';
 import {ROUTE_SEGMENTS} from '../utils/routes';
@@ -17,6 +18,7 @@ import {NotFoundPage} from './NotFoundPage';
 export function ProductDetailPage() {
   const {slug} = useParams<{slug: string}>();
   const {locale, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const product = getProductBySlug(slug);
 
@@ -140,7 +142,7 @@ export function ProductDetailPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                {product.externalUrl && externalCta && (
+                {product.externalUrl && externalCta ? (
                   <a
                     href={product.externalUrl}
                     target="_blank"
@@ -150,11 +152,28 @@ export function ProductDetailPage() {
                     <span>{externalCta}</span>
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </a>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    onClick={() =>
+                      openQuickOrder({
+                        kind: 'product',
+                        slug: product.slug,
+                        title: copy.name,
+                        priceLabel: copy.priceDisplay,
+                        whatsappMessage: copy.whatsappInquiryMessage,
+                      })
+                    }
+                  >
+                    {t.quickOrder.ctaCard}
+                  </Button>
                 )}
 
                 <LinkButton
                   to={`${to(ROUTE_SEGMENTS.contact)}?intent=product&product=${encodeURIComponent(product.slug)}`}
-                  variant={product.externalUrl ? 'outline' : 'primary'}
+                  variant="outline"
                   size="lg"
                 >
                   {t.pages.store.requestPurchaseForm}

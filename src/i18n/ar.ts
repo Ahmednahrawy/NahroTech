@@ -27,11 +27,11 @@ export const ar: TranslationDictionary = {
     services: 'الخدمات',
     solutions: 'الحلول',
     portfolio: 'الأعمال',
-    store: 'المتجر الرقمي',
+    store: 'المتجر',
     insights: 'المقالات',
     about: 'من نحن',
     contact: 'تواصل معنا',
-    startProject: 'ابدأ مشروعك',
+    startProject: 'اطلب الآن',
   },
   actions: {
     startProject: 'ابدأ مشروعك',
@@ -67,7 +67,24 @@ export const ar: TranslationDictionary = {
       eyebrow: 'تقنية إبداعية وحلول أعمال متكاملة',
       headline: 'حوّل تعقيد الأعمال إلى أنظمة رقمية عملية وواضحة.',
       subheadline:
-        'تتعاون نحروتك مع الأفراد ورواد الأعمال والشركات الصغيرة والمتوسطة والمؤسسات لمعالجة التحديات التشغيلية عبر ذكاء البيانات والبرمجيات المخصصة والأتمتة العملية.',
+        'تساعدك نحروتك على إطلاق أدوات رقمية ولوحات تحليلات وأتمتة إكسل وتطبيقات مخصصة بخطوات طلب بسيطة وسريعة.',
+      howItWorks: [
+        {
+          step: '01.',
+          title: 'اختر المنتج أو الخدمة',
+          detail: 'حدّد قالباً جاهزاً أو تطبيقاً أو خدمة تطوير مخصصة.',
+        },
+        {
+          step: '02.',
+          title: 'أرسل طلبك في ثوانٍ',
+          detail: 'أدخل اسمك وبريدك أو رقم الواتساب دون نماذج معقدة.',
+        },
+        {
+          step: '03.',
+          title: 'استلم المنتج أو خطة التنفيذ',
+          detail: 'نتواصل معك لتأكيد التسليم أو بدء العمل خلال 24 ساعة.',
+        },
+      ],
       heroShowcase: {
         regionLabel: 'معرض تفاعلي بين الخدمات والمشاريع المختارة',
         serviceTypeLabel: 'خدمة',
@@ -389,5 +406,39 @@ export const ar: TranslationDictionary = {
     emailLabel: 'راسل نحروتك',
     whatsappDefaultMessage: 'مرحباً نحروتك، أود مناقشة مشروع أو حجز استشارة.',
     copyright: 'نحروتك | NahroTech. فكّر بذكاء. ابنِ بجودة أفضل.',
+  },
+  quickOrder: {
+    ctaHeader: 'اطلب الآن',
+    ctaCard: 'اطلب الآن',
+    ctaService: 'اطلب الخدمة',
+    modalTitleProduct: 'طلب منتج سريع',
+    modalTitleService: 'طلب خدمة سريع',
+    modalTitleGeneral: 'تقديم طلب سريع',
+    modalSubtitle:
+      'أدخل اسمك وبريدك الإلكتروني أو رقم الواتساب فقط—الطلب يستغرق أقل من 30 ثانية.',
+    itemLabel: 'الطلب المختار',
+    selectItemLabel: 'اختر المنتج أو الخدمة',
+    nameLabel: 'الاسم الكامل',
+    namePlaceholder: 'اكتب اسمك',
+    contactLabel: 'البريد الإلكتروني أو رقم واتساب',
+    contactPlaceholder: 'you@example.com أو 2010XXXXXXXX+',
+    noteLabel: 'ملاحظة مختصرة (اختياري)',
+    notePlaceholder: 'أي تفاصيل أو تخصيص مطلوب...',
+    submitLabel: 'تأكيد إرسال الطلب',
+    submittingLabel: 'جارٍ إرسال الطلب...',
+    whatsappButton: 'إرسال عبر واتساب',
+    fullFormLink: 'لديك تفاصيل مشروع كاملة؟ افتح النموذج التفصيلي',
+    closeLabel: 'إغلاق نافذة الطلب',
+    successTitle: 'تم استلام طلبك بنجاح',
+    successBody:
+      'شكراً لك! وصلنا طلبك وسنتواصل معك قريباً لتأكيد التسليم أو الخطوة التالية.',
+    notConfiguredTitle: 'يلزم تفعيل مفتاح استقبال الطلبات',
+    notConfiguredBody:
+      'خدمة الإرسال الآلي غير مفعلة بعد في هذه المعاينة. يمكنك إرسال الطلب مباشرة عبر واتساب أو صفحة تواصل معنا.',
+    validation: {
+      itemRequired: 'يرجى اختيار المنتج أو الخدمة المطلوبة.',
+      nameRequired: 'يرجى كتابة الاسم (حرفان على الأقل).',
+      contactInvalid: 'يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف/واتساب.',
+    },
   },
 };

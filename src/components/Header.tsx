@@ -1,28 +1,27 @@
 import {Globe, Menu, Moon, Search, Sun, X} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import {Link, NavLink} from 'react-router-dom';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useTheme} from '../context/ThemeContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {cn} from '../utils/cn';
 import {ROUTE_SEGMENTS} from '../utils/routes';
-import {LinkButton} from './ui/Button';
+import {Button} from './ui/Button';
 import {Container} from './ui/Container';
 import {Wordmark} from './Wordmark';
 
 export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
   const {locale, t, to, switchLocale} = useLocale();
   const {theme, toggleTheme} = useTheme();
+  const {openQuickOrder} = useOrderModal();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     {label: t.nav.home, path: to(ROUTE_SEGMENTS.home), end: true},
     {label: t.nav.services, path: to(ROUTE_SEGMENTS.services)},
-    {label: t.nav.solutions, path: to(ROUTE_SEGMENTS.solutions)},
-    {label: t.nav.portfolio, path: to(ROUTE_SEGMENTS.portfolio)},
     {label: t.nav.store, path: to(ROUTE_SEGMENTS.store)},
-    {label: t.nav.insights, path: to(ROUTE_SEGMENTS.insights)},
+    {label: t.nav.portfolio, path: to(ROUTE_SEGMENTS.portfolio)},
     {label: t.nav.about, path: to(ROUTE_SEGMENTS.about)},
-    {label: t.nav.contact, path: to(ROUTE_SEGMENTS.contact)},
   ];
 
   useEffect(() => {
@@ -42,8 +41,8 @@ export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--nt-border)] bg-[var(--nt-surface)]/95 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        {/* Brand Wordmark */}
+      <Container className="flex h-16 items-center justify-between gap-6">
+        {/* Zone 1: Brand Wordmark */}
         <Link
           to={to(ROUTE_SEGMENTS.home)}
           className="inline-flex items-center py-1 shrink-0"
@@ -53,10 +52,10 @@ export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
           <Wordmark />
         </Link>
 
-        {/* Desktop Main Navigation (8 required items) */}
+        {/* Zone 2: Clean 5-Item Desktop Main Navigation */}
         <nav
           aria-label={t.a11y.mainNavigation}
-          className="hidden xl:flex items-center gap-5 text-sm font-medium"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium"
         >
           {navItems.map((item) => (
             <NavLink
@@ -77,7 +76,7 @@ export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
           ))}
         </nav>
 
-        {/* Persistent Controls + Primary CTA */}
+        {/* Zone 3: Persistent Controls + Primary Order CTA */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -111,14 +110,18 @@ export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
             <span>{locale === 'en' ? t.language.ar : t.language.en}</span>
           </button>
 
-          <LinkButton
-            to={to(ROUTE_SEGMENTS.contact)}
+          <Button
+            type="button"
             size="sm"
             variant="primary"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              openQuickOrder({kind: 'general'});
+            }}
             className="hidden sm:inline-flex"
           >
-            {t.nav.startProject}
-          </LinkButton>
+            {t.quickOrder.ctaHeader}
+          </Button>
 
           <button
             type="button"
@@ -126,7 +129,7 @@ export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
-            className="inline-flex xl:hidden h-11 w-11 items-center justify-center rounded-lg border border-[var(--nt-border)] text-[var(--nt-text)] hover:bg-[var(--nt-surface-elevated)] transition-colors cursor-pointer shrink-0"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border border-[var(--nt-border)] text-[var(--nt-text)] hover:bg-[var(--nt-surface-elevated)] transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -141,38 +144,43 @@ export function Header({onOpenSearch}: {onOpenSearch: () => void}) {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="xl:hidden border-t border-[var(--nt-border)] bg-[var(--nt-surface)]"
+          className="lg:hidden border-t border-[var(--nt-border)] bg-[var(--nt-surface)]"
         >
           <Container className="py-4">
             <nav aria-label={t.a11y.mobileNavigation} className="flex flex-col gap-1">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.end}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({isActive}) =>
-                    cn(
-                      'min-h-[44px] flex items-center rounded-lg px-3 text-sm font-medium transition-colors',
-                      isActive
-                        ? 'bg-[var(--nt-surface-elevated)] text-[#176BCE] dark:text-[#16C7D9] font-semibold'
-                        : 'text-[var(--nt-text-secondary)] hover:bg-[var(--nt-surface-elevated)] hover:text-[var(--nt-text)]',
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+              {[...navItems, {label: t.nav.contact, path: to(ROUTE_SEGMENTS.contact), end: false}].map(
+                (item) => (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    end={item.end}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({isActive}) =>
+                      cn(
+                        'min-h-[44px] flex items-center rounded-lg px-3 text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-[var(--nt-surface-elevated)] text-[#176BCE] dark:text-[#16C7D9] font-semibold'
+                          : 'text-[var(--nt-text-secondary)] hover:bg-[var(--nt-surface-elevated)] hover:text-[var(--nt-text)]',
+                      )
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ),
+              )}
               <div className="pt-3 mt-2 border-t border-[var(--nt-border)]">
-                <LinkButton
-                  to={to(ROUTE_SEGMENTS.contact)}
+                <Button
+                  type="button"
                   size="md"
                   variant="primary"
                   className="w-full"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openQuickOrder({kind: 'general'});
+                  }}
                 >
-                  {t.nav.startProject}
-                </LinkButton>
+                  {t.quickOrder.ctaHeader}
+                </Button>
               </div>
             </nav>
           </Container>

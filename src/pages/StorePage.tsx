@@ -3,15 +3,18 @@ import {useMemo, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
+import {Button} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {PRODUCT_CATEGORIES, PRODUCTS, ProductCategoryId} from '../content/products';
+import {useOrderModal} from '../context/OrderModalContext';
 import {useLocale} from '../i18n/LocaleContext';
 import {cn} from '../utils/cn';
 import {ROUTE_SEGMENTS} from '../utils/routes';
 
 export function StorePage() {
   const {locale, dir, t, to} = useLocale();
+  const {openQuickOrder} = useOrderModal();
   const ArrowIcon = dir === 'rtl' ? ArrowLeft : ArrowRight;
   const [categoryFilter, setCategoryFilter] = useState<ProductCategoryId | 'all'>('all');
 
@@ -137,24 +140,41 @@ export function StorePage() {
                       {copy.priceDisplay}
                     </p>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <Link
-                        to={to(`${ROUTE_SEGMENTS.store}/${product.slug}`)}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline"
-                      >
-                        <span>{t.pages.store.viewProductDetails}</span>
-                        <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </Link>
-                      {product.externalUrl && (
+                      {product.externalUrl ? (
                         <a
                           href={product.externalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--nt-text)] hover:text-[#176BCE] dark:hover:text-[#16C7D9] hover:underline"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#176BCE] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1359AE] transition-colors whitespace-nowrap"
                         >
                           <span>Google Play</span>
                           <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         </a>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="primary"
+                          onClick={() =>
+                            openQuickOrder({
+                              kind: 'product',
+                              slug: product.slug,
+                              title: copy.name,
+                              priceLabel: copy.priceDisplay,
+                              whatsappMessage: copy.whatsappInquiryMessage,
+                            })
+                          }
+                        >
+                          {t.quickOrder.ctaCard}
+                        </Button>
                       )}
+                      <Link
+                        to={to(`${ROUTE_SEGMENTS.store}/${product.slug}`)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline whitespace-nowrap"
+                      >
+                        <span>{t.pages.store.viewProductDetails}</span>
+                        <ArrowIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 </article>

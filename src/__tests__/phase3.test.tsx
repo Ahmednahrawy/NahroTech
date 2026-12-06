@@ -1,11 +1,12 @@
-import {fireEvent, render, screen, within} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import App from '../App';
 import {INSIGHT_SLUGS} from '../content/insights';
 import {PORTFOLIO_ITEMS} from '../content/portfolio';
 import {PRODUCTS} from '../content/products';
 import {PRERENDER_ROUTES} from '../routes';
+import {web3FormsContactProvider} from '../services/contactService';
 
 describe('Phase 3 Business Presentation', () => {
   it('registers all Portfolio, Store Product, and Insight routes in PRERENDER_ROUTES for EN and AR', () => {
@@ -23,22 +24,39 @@ describe('Phase 3 Business Presentation', () => {
     }
   });
 
-  it('renders featured Portfolio, Digital Products, and Insights on the HomePage', () => {
+  it('renders simplified 5-link top navigation, 3-step order strip, Core Services, Digital Products, and Featured Portfolio on HomePage', () => {
     render(
       <MemoryRouter initialEntries={['/en']}>
         <App />
       </MemoryRouter>,
     );
 
+    const mainNav = screen.getByRole('navigation', {name: 'Main navigation'});
+    expect(within(mainNav).getAllByRole('link')).toHaveLength(5);
+    expect(within(mainNav).getByRole('link', {name: 'Home'})).toBeInTheDocument();
+    expect(within(mainNav).getByRole('link', {name: 'Services'})).toBeInTheDocument();
+    expect(within(mainNav).getByRole('link', {name: 'Store'})).toBeInTheDocument();
+    expect(within(mainNav).getByRole('link', {name: 'Portfolio'})).toBeInTheDocument();
+    expect(within(mainNav).getByRole('link', {name: 'About'})).toBeInTheDocument();
+
+    expect(screen.getByText('Choose a product or service')).toBeInTheDocument();
+    expect(screen.getByText('Place a quick order')).toBeInTheDocument();
+    expect(screen.getByText('Receive delivery or kickoff')).toBeInTheDocument();
+
     expect(
-      screen.getByRole('heading', {level: 2, name: /Featured portfolio & concept architectures/i}),
+      screen.getByRole('heading', {level: 2, name: /Connected services for modern operations/i}),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {level: 2, name: /Ready-made digital products/i}),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', {level: 2, name: /Latest insights & practical guides/i}),
+      screen.getByRole('heading', {level: 2, name: /Featured portfolio & concept architectures/i}),
     ).toBeInTheDocument();
+
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getByRole('link', {name: 'Solutions'})).toBeInTheDocument();
+    expect(within(footer).getByRole('link', {name: 'Insights'})).toBeInTheDocument();
+    expect(within(footer).getByRole('link', {name: 'Contact'})).toBeInTheDocument();
   });
 
   it('displays Portfolio Concept Demonstration notice and supports multi-filtering', () => {
@@ -107,7 +125,7 @@ describe('Phase 3 Business Presentation', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('renders Product Detail specifications, FAQs, and inquiry form link', () => {
+  it('renders Product Detail specifications, FAQs, Quick Order CTA, and inquiry form link', () => {
     render(
       <MemoryRouter initialEntries={['/en/store/sme-cashflow-inventory-excel-kit']}>
         <App />
@@ -121,6 +139,10 @@ describe('Phase 3 Business Presentation', () => {
     expect(screen.getByRole('heading', {name: 'Requirements'})).toBeInTheDocument();
     expect(screen.getByRole('heading', {name: 'License Information'})).toBeInTheDocument();
     expect(screen.getByRole('heading', {name: 'Frequently Asked Questions'})).toBeInTheDocument();
+
+    expect(
+      within(screen.getByRole('main')).getByRole('button', {name: 'Order Now'}),
+    ).toBeInTheDocument();
 
     const inquiryLink = screen.getByRole('link', {name: /Request via Inquiry Form/i});
     expect(inquiryLink).toHaveAttribute(
@@ -295,5 +317,96 @@ describe('Phase 3 Business Presentation', () => {
     expect(within(arCarousel).getAllByRole('button', {name: /^عرض الشريحة/i})).toHaveLength(5);
     expect(within(arCarousel).getByText('01 / 05')).toBeInTheDocument();
     arView.unmount();
+  });
+
+  it('opens QuickOrderModal from Header and Store cards, validates Name + Email/WhatsApp, and submits orders cleanly', async () => {
+    const view = render(
+      <MemoryRouter initialEntries={['/en/store']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    // 1. General Quick Order from Header
+    fireEvent.click(within(screen.getByRole('banner')).getByRole('button', {name: 'Order Now'}));
+    let dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('heading', {name: 'Place a Quick Order'})).toBeInTheDocument();
+
+    // Validate required fields on empty submit
+    fireEvent.click(within(dialog).getByRole('button', {name: 'Confirm Order Request'}));
+    expect(
+      within(dialog).getByText(/Please choose a product or service to order/i),
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/Please enter your name/i)).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(/Please enter a valid email address or phone\/WhatsApp number/i),
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(dialog).getByRole('button', {name: 'Close order window'}));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    // 2. Direct Quick Product Order from a Store product card
+    const productCard = screen
+      .getByRole('heading', {name: /SME Inventory & Cash-Flow Control Workbook/i})
+      .closest('article')!;
+    fireEvent.click(within(productCard).getByRole('button', {name: 'Order Now'}));
+
+    dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('heading', {name: 'Quick Product Order'})).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(/SME Inventory & Cash-Flow Control Workbook/i),
+    ).toBeInTheDocument();
+
+    // Fill Name + WhatsApp phone number (no email required)
+    fireEvent.change(within(dialog).getByLabelText(/Your Name/i), {
+      target: {value: 'Salma Hassan'},
+    });
+    fireEvent.change(within(dialog).getByLabelText(/Email or WhatsApp Number/i), {
+      target: {value: '+201012345678'},
+    });
+    fireEvent.change(within(dialog).getByLabelText(/Brief Note/i), {
+      target: {value: 'Multi-branch Excel copy needed'},
+    });
+
+    // Without key, reports not_configured honestly
+    fireEvent.click(within(dialog).getByRole('button', {name: 'Confirm Order Request'}));
+    await waitFor(() => {
+      expect(
+        within(dialog).getByText(/Direct delivery key not configured yet/i),
+      ).toBeInTheDocument();
+    });
+
+    // Mock successful submission and verify payload + success confirmation
+    const spy = vi
+      .spyOn(web3FormsContactProvider, 'submitInquiry')
+      .mockResolvedValueOnce({ok: true});
+
+    fireEvent.click(within(dialog).getByRole('button', {name: 'Confirm Order Request'}));
+    await waitFor(() => {
+      expect(within(dialog).getByText(/Order request received/i)).toBeInTheDocument();
+    });
+
+    expect(spy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'Salma Hassan',
+        email: 'whatsapp-order@nahrotech.com',
+        intent: 'product',
+        service: 'SME Inventory & Cash-Flow Control Workbook',
+      }),
+    );
+    spy.mockRestore();
+    view.unmount();
+
+    // 3. ContactPage with ?intent=product&product=... shows readable product title & hides project Budget field
+    render(
+      <MemoryRouter
+        initialEntries={['/en/contact?intent=product&product=sme-cashflow-inventory-excel-kit']}
+      >
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByLabelText(/Estimated Budget Range/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/Project or Inquiry Description/i)).toHaveValue(
+      'I would like to inquire about the digital product: SME Inventory & Cash-Flow Control Workbook',
+    );
   });
 });

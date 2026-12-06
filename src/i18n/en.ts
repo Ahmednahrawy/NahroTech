@@ -27,11 +27,11 @@ export const en: TranslationDictionary = {
     services: 'Services',
     solutions: 'Solutions',
     portfolio: 'Portfolio',
-    store: 'Digital Store',
+    store: 'Store',
     insights: 'Insights',
     about: 'About',
     contact: 'Contact',
-    startProject: 'Start Your Project',
+    startProject: 'Order Now',
   },
   actions: {
     startProject: 'Start Your Project',
@@ -67,7 +67,24 @@ export const en: TranslationDictionary = {
       eyebrow: 'Creative Technology & Business Solutions',
       headline: 'Turn business complexity into clear, practical digital systems.',
       subheadline:
-        'NahroTech partners with individuals, entrepreneurs, SMEs, and organizations to solve operational bottlenecks through data intelligence, custom software, and pragmatic automation.',
+        'NahroTech helps individuals and businesses launch digital tools, analytics dashboards, Excel automation, and custom apps—with a simple ordering process.',
+      howItWorks: [
+        {
+          step: '01.',
+          title: 'Choose a product or service',
+          detail: 'Pick a ready-made template, mobile app, or custom solution.',
+        },
+        {
+          step: '02.',
+          title: 'Place a quick order',
+          detail: 'Enter your name and email or WhatsApp in under 30 seconds.',
+        },
+        {
+          step: '03.',
+          title: 'Receive delivery or kickoff',
+          detail: 'Get digital files or a clear project plan within 24 hours.',
+        },
+      ],
       heroShowcase: {
         regionLabel: 'Featured services and projects showcase',
         serviceTypeLabel: 'Service',
@@ -390,5 +407,39 @@ export const en: TranslationDictionary = {
     emailLabel: 'Email NahroTech',
     whatsappDefaultMessage: 'Hello NahroTech, I would like to discuss a project or consultation.',
     copyright: 'NahroTech. Think Smart. Build Better.',
+  },
+  quickOrder: {
+    ctaHeader: 'Order Now',
+    ctaCard: 'Order Now',
+    ctaService: 'Order Service',
+    modalTitleProduct: 'Quick Product Order',
+    modalTitleService: 'Quick Service Order',
+    modalTitleGeneral: 'Place a Quick Order',
+    modalSubtitle:
+      'Enter your name and email or WhatsApp number below—takes under 30 seconds with no complex forms.',
+    itemLabel: 'Selected Item',
+    selectItemLabel: 'Select Product or Service',
+    nameLabel: 'Your Name',
+    namePlaceholder: 'Your full name',
+    contactLabel: 'Email or WhatsApp Number',
+    contactPlaceholder: 'you@example.com or +20 1XX XXX XXXX',
+    noteLabel: 'Brief Note (Optional)',
+    notePlaceholder: 'Any customization request or quick note...',
+    submitLabel: 'Confirm Order Request',
+    submittingLabel: 'Sending order...',
+    whatsappButton: 'Send via WhatsApp',
+    fullFormLink: 'Need to share detailed specs? Open full project form',
+    closeLabel: 'Close order window',
+    successTitle: 'Order request received',
+    successBody:
+      'Thank you! We received your order details and will reach out shortly to confirm delivery or next steps.',
+    notConfiguredTitle: 'Direct delivery key not configured yet',
+    notConfiguredBody:
+      'Automated email forwarding is not active yet in this preview. Please use WhatsApp or the Contact page direct details to complete your order.',
+    validation: {
+      itemRequired: 'Please choose a product or service to order.',
+      nameRequired: 'Please enter your name (at least 2 characters).',
+      contactInvalid: 'Please enter a valid email address or phone/WhatsApp number.',
+    },
   },
 };

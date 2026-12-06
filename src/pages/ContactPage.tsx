@@ -6,6 +6,7 @@ import {Breadcrumbs} from '../components/ui/Breadcrumbs';
 import {Button} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
 import {buildWhatsAppUrl, siteConfig} from '../config/site';
+import {getProductBySlug} from '../content/products';
 import {SERVICES} from '../content/services';
 import {useLocale} from '../i18n/LocaleContext';
 import {trackInquirySubmitted, trackWhatsAppClick} from '../services/analytics';
@@ -36,6 +37,13 @@ export function ContactPage() {
 
   const initialServiceParam = searchParams.get('service') || '';
   const initialProductParam = searchParams.get('product') || '';
+  const matchedProduct = initialProductParam ? getProductBySlug(initialProductParam) : undefined;
+  const matchedProductTitle = matchedProduct
+    ? matchedProduct.content[locale].name
+    : initialProductParam;
+  const matchedProductDisplay = matchedProduct
+    ? `${matchedProductTitle} (${matchedProduct.content[locale].priceDisplay})`
+    : initialProductParam;
 
   const [intent, setIntent] = useState<InquiryIntent>(initialIntent);
   const [name, setName] = useState('');
@@ -48,8 +56,8 @@ export function ContactPage() {
   const [description, setDescription] = useState(
     initialProductParam
       ? locale === 'ar'
-        ? `أرغب في الاستفسار عن المنتج الرقمي: ${initialProductParam}`
-        : `I would like to inquire about the digital product: ${initialProductParam}`
+        ? `أرغب في الاستفسار عن المنتج الرقمي: ${matchedProductTitle}`
+        : `I would like to inquire about the digital product: ${matchedProductTitle}`
       : '',
   );
   const [honeypot, setHoneypot] = useState('');
@@ -76,11 +84,11 @@ export function ContactPage() {
     if (initialProductParam) {
       items.unshift({
         value: `product:${initialProductParam}`,
-        label: `${t.pages.contact.intentLabels.product}: ${initialProductParam}`,
+        label: `${t.pages.contact.intentLabels.product}: ${matchedProductDisplay}`,
       });
     }
     return items;
-  }, [locale, t, initialProductParam]);
+  }, [locale, t, initialProductParam, matchedProductDisplay]);
 
   const selectedServiceLabel =
     serviceOptions.find((opt) => opt.value === service)?.label || service || t.pages.contact.intentLabels[intent];
@@ -313,7 +321,7 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className={cn('grid gap-5', intent !== 'product' && 'sm:grid-cols-2')}>
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-company"
@@ -334,30 +342,32 @@ export function ContactPage() {
                       />
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="contact-budget"
-                        className="block text-xs font-semibold text-[var(--nt-text)]"
-                      >
-                        {t.pages.contact.form.budgetLabel}{' '}
-                        <span className="font-normal text-[var(--nt-text-muted)]">
-                          {t.pages.contact.form.optionalTag}
-                        </span>
-                      </label>
-                      <select
-                        id="contact-budget"
-                        value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                        className={inputBaseClass}
-                      >
-                        <option value="">{t.pages.contact.form.optionalTag}</option>
-                        {t.pages.contact.form.budgetOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    {intent !== 'product' && (
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="contact-budget"
+                          className="block text-xs font-semibold text-[var(--nt-text)]"
+                        >
+                          {t.pages.contact.form.budgetLabel}{' '}
+                          <span className="font-normal text-[var(--nt-text-muted)]">
+                            {t.pages.contact.form.optionalTag}
+                          </span>
+                        </label>
+                        <select
+                          id="contact-budget"
+                          value={budget}
+                          onChange={(e) => setBudget(e.target.value)}
+                          className={inputBaseClass}
+                        >
+                          <option value="">{t.pages.contact.form.optionalTag}</option>
+                          {t.pages.contact.form.budgetOptions.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">

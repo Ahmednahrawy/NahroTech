@@ -7,6 +7,7 @@ import {ConsentBanner} from './ConsentBanner';
 import {FloatingWhatsApp} from './FloatingWhatsApp';
 import {Footer} from './Footer';
 import {Header} from './Header';
+import {QuickOrderModal} from './QuickOrderModal';
 import {SearchModal} from './SearchModal';
 
 export function Layout({children}: {children: React.ReactNode}) {
@@ -42,6 +43,7 @@ export function Layout({children}: {children: React.ReactNode}) {
       <FloatingWhatsApp />
       <ConsentBanner />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <QuickOrderModal />
     </div>
   );
 }
