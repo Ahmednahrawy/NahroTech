@@ -1,4 +1,4 @@
-import {Locale} from '../config/site';
+import {Locale, siteConfig} from '../config/site';
 
 export type ProductCategoryId =
   | 'excel-templates'
@@ -37,6 +37,8 @@ export interface ProductItem {
   category: ProductCategoryId;
   image: string;
   indicativePriceUsd?: number;
+  externalUrl?: string;
+  externalCtaLabel?: Record<Locale, string>;
   featured: boolean;
   readyForSale: boolean;
   content: Record<Locale, LocalizedProduct>;
@@ -81,6 +83,100 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
 ];
 
 export const PRODUCTS: ProductItem[] = [
+  {
+    slug: 'arqamy-accounting-mobile-app',
+    category: 'software-apps',
+    image: 'src/assets/images/arqamy_mobile_app_product_1796524365722.jpg',
+    externalUrl: siteConfig.arqamyPlayUrl,
+    externalCtaLabel: {
+      en: 'Get Arqamy on Google Play',
+      ar: 'حمّل أرقامي من Google Play',
+    },
+    featured: true,
+    readyForSale: true,
+    content: {
+      en: {
+        name: 'Arqamy — Accounting & Expense Tracking Mobile App',
+        shortDescription:
+          'A practical Android accounting app launched by NahroTech on Google Play for tracking daily income and expenses, sharing PDF invoices, and working offline.',
+        description:
+          'Arqamy helps individuals, freelancers, and small business owners organize everyday finances without bloated menus or mandatory subscriptions. Track categorized income and expenses, run quick calculations inside the app, generate clean PDF invoices for clients, and keep records locally on your device even without an internet connection.',
+        imageAlt:
+          'Smartphone on a light stone desk running the Arqamy accounting mobile app showing monthly summaries and PDF invoice export',
+        priceDisplay: 'Free on Google Play (Custom business adaptation available)',
+        features: [
+          'Categorized daily income and expense recording with instant summaries',
+          'Built-in financial calculator tailored for quick on-the-go entries',
+          'One-tap professional PDF invoice generation and direct client sharing',
+          'Real-time balance overview and spending breakdowns by category',
+          'Offline-first architecture with private local data storage on device',
+        ],
+        intendedUsers: [
+          'Freelancers and independent service providers issuing client invoices',
+          'Small shop and micro-business owners tracking daily cash register totals',
+          'Individuals organizing personal monthly expenses and budgets',
+        ],
+        compatibility: 'Android smartphones & tablets via Google Play Store',
+        requirements: 'Android device; works offline once installed with no constant internet required.',
+        licenseInfo:
+          'Published by NahroTech on Google Play. Contact our team for custom company branding or multi-branch workflow extensions.',
+        faqs: [
+          {
+            question: 'Does Arqamy work offline without an internet connection?',
+            answer:
+              'Yes. Financial records are stored directly on your device so you can log transactions and review totals offline at any time.',
+          },
+          {
+            question: 'Can we request a custom version of Arqamy tailored to our company?',
+            answer:
+              'Yes. NahroTech can adapt Arqamy workflows, add cloud sync, or connect reporting with Power BI and your internal systems—reach out via WhatsApp or the Inquiry Form.',
+          },
+        ],
+        whatsappInquiryMessage:
+          'Hello NahroTech, I saw the Arqamy mobile app on your website and would like to inquire about it.',
+      },
+      ar: {
+        name: 'أرقامي (Arqamy) — تطبيق المحاسبة ومتابعة المصروفات للأندرويد',
+        shortDescription:
+          'تطبيق جوال عملي من منتجات نحروتك منشور على متجر Google Play لتتبع الدخل والمصروفات اليومية، وإصدار فواتير PDF، والعمل دون إنترنت.',
+        description:
+          'يساعد تطبيق أرقامي الأفراد والمستقلين وأصحاب المشاريع الصغيرة على ضبط معاملاتهم المالية اليومية بواجهة بسيطة وسريعة دون تعقيد. سجّل الإيرادات والمصروفات حسب الفئات، وأنشئ فواتير PDF احترافية لعملائك، واحتفظ ببياناتك بأمان على جهازك حتى في وضع عدم الاتصال.',
+        imageAlt:
+          'هاتف ذكي يعرض واجهة تطبيق أرقامي للمحاسبة وملخصات الدخل والمصروفات وإصدار فواتير PDF',
+        priceDisplay: 'متاح مجاناً على Google Play (مع خيار التخصيص للشركات)',
+        features: [
+          'تسجيل الإيرادات والمصروفات اليومية ضمن فئات واضحة مع ملخصات فورية',
+          'آلة حاسبة مدمجة لتسهيل إدخال المبالغ والعمليات المالية بسرعة',
+          'إنشاء فواتير PDF احترافية ومشاركتها مباشرة مع العملاء',
+          'نظرة لحظية على الرصيد وتوزيع المصروفات حسب التصنيف',
+          'عمل كامل دون اتصال بالإنترنت (Offline) مع حفظ البيانات محلياً على الجهاز',
+        ],
+        intendedUsers: [
+          'المستقلون ومقدمو الخدمات لإصدار الفواتير ومتابعة الدخل',
+          'أصحاب المتاجر والأعمال الصغيرة لضبط المصروفات والمقبوضات اليومية',
+          'الأفراد الراغبون في تنظيم ميزانيتهم الشخصية بسهولة',
+        ],
+        compatibility: 'أجهزة أندرويد (الهواتف والأجهزة اللوحية) عبر متجر Google Play',
+        requirements: 'جهاز أندرويد؛ يعمل التطبيق محلياً دون الحاجة لاتصال دائم بالإنترنت.',
+        licenseInfo:
+          'تطبيق من تطوير وإطلاق نحروتك على Google Play. تواصل معنا إذا رغبت في نسخة مخصصة لهوية شركتك أو ربطها بالتقارير السحابية.',
+        faqs: [
+          {
+            question: 'هل يعمل تطبيق أرقامي دون اتصال بالإنترنت؟',
+            answer:
+              'نعم، تُحفظ البيانات محلياً على جهازك مما يتيح لك تسجيل المصروفات والفواتير والاطلاع على ملخصاتك في أي وقت حتى دون إنترنت.',
+          },
+          {
+            question: 'هل يمكن تطوير نسخة مخصصة من أرقامي لترتبط بأنظمة شركتنا؟',
+            answer:
+              'بالتأكيد. يمكن لفريق نحروتك تخصيص خصائص التطبيق أو ربطه بلوحات Power BI وأنظمة المبيعات والمخزون حسب احتياجك.',
+          },
+        ],
+        whatsappInquiryMessage:
+          'مرحباً نحروتك، تعرفت على تطبيق أرقامي (Arqamy) عبر موقعكم وأود الاستفسار عنه أو عن تخصيصه.',
+      },
+    },
+  },
   {
     slug: 'sme-cashflow-inventory-excel-kit',
     category: 'excel-templates',
@@ -240,7 +336,7 @@ export const PRODUCTS: ProductItem[] = [
     category: 'business-management',
     image: 'src/assets/images/crm_management_work_example_1795525932669.jpg',
     indicativePriceUsd: 45,
-    featured: true,
+    featured: false,
     readyForSale: true,
     content: {
       en: {

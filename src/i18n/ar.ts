@@ -230,6 +230,9 @@ export const ar: TranslationDictionary = {
         faqHeading: 'الأسئلة الشائعة',
         purchaseNotice:
           'تُؤكَّد طلبات الشراء مباشرة عبر واتساب أو نموذج التواصل قبل تسليم الملفات.',
+        launchedAppNotice:
+          'التطبيق متاح للتحميل مباشرة على متجر Google Play. تواصل مع نحروتك لطلب نسخ مخصصة أو ربطها بأنظمة شركتك.',
+        launchedOnGooglePlay: 'متاح على Google Play',
       },
     },
     insights: {

@@ -230,6 +230,9 @@ export const en: TranslationDictionary = {
         faqHeading: 'Frequently Asked Questions',
         purchaseNotice:
           'Purchase requests are confirmed directly via WhatsApp or our inquiry form before delivery.',
+        launchedAppNotice:
+          'Available for download directly on Google Play. Contact NahroTech for business customization or white-label deployment.',
+        launchedOnGooglePlay: 'Launched on Google Play',
       },
     },
     insights: {

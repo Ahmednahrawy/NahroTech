@@ -175,6 +175,8 @@ export interface TranslationDictionary {
         licenseHeading: string;
         faqHeading: string;
         purchaseNotice: string;
+        launchedAppNotice: string;
+        launchedOnGooglePlay: string;
       };
     };
     insights: {

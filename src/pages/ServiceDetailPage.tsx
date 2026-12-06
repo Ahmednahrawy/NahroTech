@@ -10,6 +10,7 @@ import {LightboxModal} from '../components/ui/LightboxModal';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {absoluteMediaUrl, buildWhatsAppUrl, siteConfig} from '../config/site';
 import {PORTFOLIO_ITEMS} from '../content/portfolio';
+import {PRODUCTS} from '../content/products';
 import {getServiceBySlug} from '../content/services';
 import {useLocale} from '../i18n/LocaleContext';
 import {trackServiceView, trackWhatsAppClick} from '../services/analytics';
@@ -39,6 +40,10 @@ export function ServiceDetailPage() {
     .map((s) => getServiceBySlug(s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const relatedExamples = PORTFOLIO_ITEMS.filter((item) => item.serviceSlug === service.slug);
+  const launchedMobileApps =
+    service.slug === 'mobile-app-development'
+      ? PRODUCTS.filter((p) => p.readyForSale && p.category === 'software-apps' && Boolean(p.externalUrl))
+      : [];
 
   const serviceJsonLd = {
     '@context': 'https://schema.org',
@@ -277,6 +282,77 @@ export function ServiceDetailPage() {
                           <span>{t.pages.portfolio.viewCaseStudy}</span>
                           <ArrowIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {launchedMobileApps.length > 0 && (
+            <div className="pt-4 space-y-5">
+              <h2 className="text-xl font-bold text-[var(--nt-text)]">
+                {locale === 'ar'
+                  ? 'تطبيق جوال منشور من منتجات نحروتك'
+                  : 'Launched Mobile Product by NahroTech'}
+              </h2>
+              <div className="grid gap-6 md:grid-cols-1">
+                {launchedMobileApps.map((app) => {
+                  const appCopy = app.content[locale];
+                  return (
+                    <article
+                      key={app.slug}
+                      className="group grid md:grid-cols-12 overflow-hidden rounded-xl border border-[var(--nt-border)] bg-[var(--nt-surface)]"
+                    >
+                      <Link
+                        to={to(`${ROUTE_SEGMENTS.store}/${app.slug}`)}
+                        className="md:col-span-5 block"
+                      >
+                        <MediaFrame
+                          src={app.image}
+                          alt={appCopy.imageAlt}
+                          aspectClass="aspect-[4/3] md:h-full"
+                          className="md:border-b-0"
+                        />
+                      </Link>
+                      <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
+                        <div className="space-y-2.5">
+                          <p className="text-xs font-semibold text-[#176BCE] dark:text-[#16C7D9]">
+                            {t.pages.store.product.launchedOnGooglePlay}
+                          </p>
+                          <h3 className="text-xl font-bold text-[var(--nt-text)]">
+                            <Link
+                              to={to(`${ROUTE_SEGMENTS.store}/${app.slug}`)}
+                              className="hover:text-[#176BCE] dark:hover:text-[#16C7D9] transition-colors"
+                            >
+                              {appCopy.name}
+                            </Link>
+                          </h3>
+                          <p className="text-sm leading-relaxed text-[var(--nt-text-secondary)]">
+                            {appCopy.shortDescription}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-4 pt-2">
+                          <LinkButton
+                            to={to(`${ROUTE_SEGMENTS.store}/${app.slug}`)}
+                            variant="primary"
+                            size="sm"
+                          >
+                            <span>{t.pages.store.viewProductDetails}</span>
+                            <ArrowIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          </LinkButton>
+                          {app.externalUrl && app.externalCtaLabel && (
+                            <a
+                              href={app.externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sm font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline"
+                            >
+                              {app.externalCtaLabel[locale]}
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </article>
                   );

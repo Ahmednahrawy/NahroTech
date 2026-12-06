@@ -202,4 +202,33 @@ describe('Phase 3 Business Presentation', () => {
     );
     expect(screen.getByAltText(/Operations team reviewing structured workflow/i)).toBeInTheDocument();
   });
+
+  it('presents Arqamy mobile app launched on Google Play as a NahroTech product in EN and AR', () => {
+    expect(PRERENDER_ROUTES).toContain('/en/store/arqamy-accounting-mobile-app');
+    expect(PRERENDER_ROUTES).toContain('/ar/store/arqamy-accounting-mobile-app');
+
+    const {unmount} = render(
+      <MemoryRouter initialEntries={['/en/store/arqamy-accounting-mobile-app']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByRole('heading', {level: 1, name: /Arqamy — Accounting & Expense Tracking Mobile App/i}),
+    ).toBeInTheDocument();
+    const playLink = screen.getByRole('link', {name: /Get Arqamy on Google Play/i});
+    expect(playLink).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?id=com.nahro.arqamy',
+    );
+    unmount();
+
+    const arView = render(
+      <MemoryRouter initialEntries={['/ar/services/mobile-app-development']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(arView.getByRole('heading', {name: /تطبيق جوال منشور من منتجات نحروتك/i})).toBeInTheDocument();
+    expect(arView.getByRole('link', {name: /أرقامي \(Arqamy\)/i})).toBeInTheDocument();
+    arView.unmount();
+  });
 });

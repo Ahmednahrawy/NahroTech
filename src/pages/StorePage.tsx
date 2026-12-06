@@ -1,4 +1,4 @@
-import {ArrowLeft, ArrowRight} from 'lucide-react';
+import {ArrowLeft, ArrowRight, ExternalLink} from 'lucide-react';
 import {useMemo, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
@@ -107,9 +107,17 @@ export function StorePage() {
                     </Link>
 
                     <div className="p-6 space-y-3">
-                      <p className="text-xs font-medium text-[var(--nt-text-muted)]">
-                        {categoryLabel}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--nt-text-muted)]">
+                        <span>{categoryLabel}</span>
+                        {product.externalUrl && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-semibold text-[#176BCE] dark:text-[#16C7D9]">
+                              {t.pages.store.product.launchedOnGooglePlay}
+                            </span>
+                          </>
+                        )}
+                      </div>
                       <h2 className="text-lg font-bold text-[var(--nt-text)]">
                         <Link
                           to={to(`${ROUTE_SEGMENTS.store}/${product.slug}`)}
@@ -128,13 +136,26 @@ export function StorePage() {
                     <p className="text-xs font-semibold text-[var(--nt-text)] tabular-nums">
                       {copy.priceDisplay}
                     </p>
-                    <Link
-                      to={to(`${ROUTE_SEGMENTS.store}/${product.slug}`)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline"
-                    >
-                      <span>{t.pages.store.viewProductDetails}</span>
-                      <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </Link>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <Link
+                        to={to(`${ROUTE_SEGMENTS.store}/${product.slug}`)}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176BCE] dark:text-[#16C7D9] hover:underline"
+                      >
+                        <span>{t.pages.store.viewProductDetails}</span>
+                        <ArrowIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                      {product.externalUrl && (
+                        <a
+                          href={product.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--nt-text)] hover:text-[#176BCE] dark:hover:text-[#16C7D9] hover:underline"
+                        >
+                          <span>Google Play</span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               );

@@ -21,6 +21,9 @@ export const siteConfig = {
   web3formsKey: (env.VITE_WEB3FORMS_KEY || '').trim(),
   ga4Id: (env.VITE_GA4_ID || '').trim(),
   mediaCdnUrl: (env.VITE_MEDIA_CDN_URL || '').replace(/\/+$/, ''),
+  arqamyPlayUrl: (
+    env.VITE_ARQAMY_PLAY_URL || 'https://play.google.com/store/apps/details?id=com.nahro.arqamy'
+  ).trim(),
 } as const;
 
 export function resolveMediaUrl(relativePath: string): string {

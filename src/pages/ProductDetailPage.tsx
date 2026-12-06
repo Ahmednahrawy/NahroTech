@@ -1,10 +1,11 @@
-import {Check, MessageSquare} from 'lucide-react';
-import {useEffect} from 'react';
+import {Check, ExternalLink, Maximize2, MessageSquare} from 'lucide-react';
+import {useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {SeoHead} from '../components/SeoHead';
 import {Breadcrumbs} from '../components/ui/Breadcrumbs';
 import {LinkButton} from '../components/ui/Button';
 import {Container} from '../components/ui/Container';
+import {LightboxModal} from '../components/ui/LightboxModal';
 import {MediaFrame} from '../components/ui/MediaFrame';
 import {absoluteMediaUrl, buildWhatsAppUrl, siteConfig} from '../config/site';
 import {PRODUCT_CATEGORIES, getProductBySlug} from '../content/products';
@@ -16,6 +17,7 @@ import {NotFoundPage} from './NotFoundPage';
 export function ProductDetailPage() {
   const {slug} = useParams<{slug: string}>();
   const {locale, t, to} = useLocale();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const product = getProductBySlug(slug);
 
   useEffect(() => {
@@ -33,18 +35,31 @@ export function ProductDetailPage() {
     PRODUCT_CATEGORIES.find((c) => c.id === product.category)?.label[locale] || '';
   const whatsappHref = buildWhatsAppUrl(copy.whatsappInquiryMessage);
   const productImageUrl = absoluteMediaUrl(product.image);
+  const externalCta = product.externalCtaLabel?.[locale];
 
   const productJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': product.externalUrl ? 'SoftwareApplication' : 'Product',
     name: copy.name,
     description: copy.shortDescription,
     image: productImageUrl,
-    category: categoryLabel,
-    brand: {
-      '@type': 'Brand',
-      name: siteConfig.brandName,
-    },
+    ...(product.externalUrl
+      ? {
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Android',
+          downloadUrl: product.externalUrl,
+          publisher: {
+            '@type': 'Organization',
+            name: siteConfig.brandName,
+          },
+        }
+      : {
+          category: categoryLabel,
+          brand: {
+            '@type': 'Brand',
+            name: siteConfig.brandName,
+          },
+        }),
     ...(product.indicativePriceUsd
       ? {
           offers: {
@@ -78,14 +93,31 @@ export function ProductDetailPage() {
           />
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5 overflow-hidden rounded-xl border border-[var(--nt-border)]">
+            <div className="lg:col-span-5 relative group overflow-hidden rounded-xl border border-[var(--nt-border)]">
               <MediaFrame src={product.image} alt={copy.imageAlt} priority />
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={locale === 'ar' ? 'تكبير صورة المنتج' : 'Expand product image'}
+                className="absolute end-3 bottom-3 inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/25 bg-[#101B35]/85 px-3 text-xs font-semibold text-white backdrop-blur-xs hover:bg-[#176BCE] transition-colors cursor-pointer"
+              >
+                <Maximize2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{locale === 'ar' ? 'معاينة كاملة' : 'Full view'}</span>
+              </button>
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-semibold text-[#176BCE] dark:text-[#16C7D9]">
-                {categoryLabel}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#176BCE] dark:text-[#16C7D9]">
+                <span>{categoryLabel}</span>
+                {product.externalUrl && (
+                  <>
+                    <span aria-hidden="true" className="text-[var(--nt-text-muted)]">
+                      ·
+                    </span>
+                    <span>{t.pages.store.product.launchedOnGooglePlay}</span>
+                  </>
+                )}
+              </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--nt-text)]">
                 {copy.name}
               </h1>
@@ -101,14 +133,28 @@ export function ProductDetailPage() {
                   {copy.priceDisplay}
                 </p>
                 <p className="text-xs text-[var(--nt-text-muted)]">
-                  {t.pages.store.product.purchaseNotice}
+                  {product.externalUrl
+                    ? t.pages.store.product.launchedAppNotice
+                    : t.pages.store.product.purchaseNotice}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
+                {product.externalUrl && externalCta && (
+                  <a
+                    href={product.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#176BCE] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1359AE] transition-colors"
+                  >
+                    <span>{externalCta}</span>
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+
                 <LinkButton
                   to={`${to(ROUTE_SEGMENTS.contact)}?intent=product&product=${encodeURIComponent(product.slug)}`}
-                  variant="primary"
+                  variant={product.externalUrl ? 'outline' : 'primary'}
                   size="lg"
                 >
                   {t.pages.store.requestPurchaseForm}
@@ -215,6 +261,19 @@ export function ProductDetailPage() {
           )}
         </Container>
       </section>
+
+      <LightboxModal
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        src={product.image}
+        alt={copy.imageAlt}
+        title={copy.name}
+        subtitle={
+          product.externalUrl
+            ? `${categoryLabel} · ${t.pages.store.product.launchedOnGooglePlay}`
+            : categoryLabel
+        }
+      />
     </>
   );
 }
