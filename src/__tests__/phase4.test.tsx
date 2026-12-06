@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import {fireEvent, render, screen, within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
@@ -152,5 +154,12 @@ describe('Phase 4 Integrations & SEO', () => {
     const jsonLdScripts = document.head.querySelectorAll('script[data-nahrotech-jsonld="true"]');
     expect(jsonLdScripts.length).toBeGreaterThan(0);
     expect(jsonLdScripts[0].textContent).toContain('CreativeWork');
+  });
+
+  it('publishes Google AdMob app-ads.txt at the public root', () => {
+    const appAdsPath = path.resolve(process.cwd(), 'public/app-ads.txt');
+    expect(fs.existsSync(appAdsPath)).toBe(true);
+    const content = fs.readFileSync(appAdsPath, 'utf-8').trim();
+    expect(content).toBe('google.com, pub-3848859675993622, DIRECT, f08c47fec0942fa0');
   });
 });
