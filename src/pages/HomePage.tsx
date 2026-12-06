@@ -1,5 +1,6 @@
 import {ArrowLeft, ArrowRight, Check, ExternalLink} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import {HeroShowcaseSlider} from '../components/HeroShowcaseSlider';
 import {SeoHead, buildOrganizationJsonLd} from '../components/SeoHead';
 import {ServiceIcon} from '../components/ServiceIcon';
 import {LinkButton} from '../components/ui/Button';
@@ -33,13 +34,13 @@ export function HomePage() {
 
       {/* 1. Hero Section */}
       <section className="border-b border-[var(--nt-border)] bg-[var(--nt-surface)]">
-        <Container className="py-16 sm:py-20 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+        <Container className="py-12 sm:py-16 lg:py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <p className="text-sm font-semibold tracking-wide text-[#176BCE] dark:text-[#16C7D9]">
                 {t.pages.home.eyebrow}
               </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.1] text-[var(--nt-text)]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[3.1rem] font-extrabold tracking-tight leading-[1.1] text-[var(--nt-text)]">
                 {t.pages.home.headline}
               </h1>
               <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--nt-text-secondary)]">
@@ -64,38 +65,9 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Clean Architectural System Blueprint Panel */}
-            <div className="lg:col-span-5 flex">
-              <div className="w-full rounded-xl border border-[var(--nt-border)] bg-[var(--nt-navy,#101B35)] text-white p-7 sm:p-8 flex flex-col justify-between gap-8">
-                <div className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#16C7D9]">
-                    {t.meta.siteName}
-                  </p>
-                  <p className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                    {t.meta.slogan}
-                  </p>
-                  <div className="h-1 w-14 rounded-full bg-[#16C7D9]" />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  {SERVICES.slice(0, 4).map((service) => (
-                    <Link
-                      key={service.slug}
-                      to={to(`${ROUTE_SEGMENTS.services}/${service.slug}`)}
-                      className="rounded-lg border border-white/15 bg-white/5 p-3.5 hover:border-[#16C7D9] transition-colors"
-                    >
-                      <p className="font-bold text-[#16C7D9] tabular-nums">{service.order}</p>
-                      <p className="mt-1 font-semibold text-white leading-snug">
-                        {service.content[locale].shortTitle}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-
-                <p className="text-xs leading-relaxed text-slate-300">
-                  {t.footer.positioning}
-                </p>
-              </div>
+            {/* Dynamic 5-View Sliding Showcase (Services & Projects) */}
+            <div className="lg:col-span-6 flex">
+              <HeroShowcaseSlider />
             </div>
           </div>
         </Container>

@@ -63,6 +63,18 @@ export interface TranslationDictionary {
       eyebrow: string;
       headline: string;
       subheadline: string;
+      heroShowcase: {
+        regionLabel: string;
+        serviceTypeLabel: string;
+        projectTypeLabel: string;
+        exploreService: string;
+        exploreProject: string;
+        previousSlide: string;
+        nextSlide: string;
+        pauseAutoplay: string;
+        resumeAutoplay: string;
+        viewLabelPrefix: string;
+      };
       positioningTitle: string;
       positioningBody: string;
       pillars: Array<{

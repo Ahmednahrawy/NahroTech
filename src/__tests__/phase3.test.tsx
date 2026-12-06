@@ -1,4 +1,4 @@
-import {fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {describe, expect, it} from 'vitest';
 import App from '../App';
@@ -229,6 +229,58 @@ describe('Phase 3 Business Presentation', () => {
     );
     expect(arView.getByRole('heading', {name: /تطبيق جوال منشور من منتجات نحروتك/i})).toBeInTheDocument();
     expect(arView.getByRole('link', {name: /أرقامي \(Arqamy\)/i})).toBeInTheDocument();
+    arView.unmount();
+  });
+
+  it('renders a 5-view dynamic Projects & Services sliding showcase in the HomePage hero (EN & AR)', () => {
+    const enView = render(
+      <MemoryRouter initialEntries={['/en']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    const carousel = screen.getByRole('region', {
+      name: /Featured services and projects showcase/i,
+    });
+    const viewButtons = within(carousel).getAllByRole('button', {name: /^Show view/i});
+    expect(viewButtons).toHaveLength(5);
+    expect(viewButtons[0]).toHaveAttribute('aria-current', 'true');
+    expect(within(carousel).getByText('01 / 05')).toBeInTheDocument();
+
+    const track = screen.getByTestId('hero-showcase-track');
+    expect(track.style.transform).toMatch(/translate3d\(0%/);
+
+    // Advance to View 2 (Arqamy Mobile App Project)
+    fireEvent.click(within(carousel).getByRole('button', {name: 'Next view'}));
+    expect(viewButtons[1]).toHaveAttribute('aria-current', 'true');
+    expect(within(carousel).getByText('02 / 05')).toBeInTheDocument();
+    expect(track.style.transform).toMatch(/translate3d\(-100%/);
+
+    // Jump directly to View 4 (B2B Web Portal Project)
+    fireEvent.click(viewButtons[3]);
+    expect(viewButtons[3]).toHaveAttribute('aria-current', 'true');
+    expect(within(carousel).getByText('04 / 05')).toBeInTheDocument();
+    expect(track.style.transform).toMatch(/translate3d\(-300%/);
+
+    // Pause / Resume toggle
+    const pauseBtn = within(carousel).getByRole('button', {name: /Pause automatic sliding/i});
+    fireEvent.click(pauseBtn);
+    expect(
+      within(carousel).getByRole('button', {name: /Resume automatic sliding/i}),
+    ).toBeInTheDocument();
+
+    enView.unmount();
+
+    const arView = render(
+      <MemoryRouter initialEntries={['/ar']}>
+        <App />
+      </MemoryRouter>,
+    );
+    const arCarousel = arView.getByRole('region', {
+      name: /معرض تفاعلي بين الخدمات والمشاريع المختارة/i,
+    });
+    expect(within(arCarousel).getAllByRole('button', {name: /^عرض الشريحة/i})).toHaveLength(5);
+    expect(within(arCarousel).getByText('01 / 05')).toBeInTheDocument();
     arView.unmount();
   });
 });

@@ -68,6 +68,18 @@ export const en: TranslationDictionary = {
       headline: 'Turn business complexity into clear, practical digital systems.',
       subheadline:
         'NahroTech partners with individuals, entrepreneurs, SMEs, and organizations to solve operational bottlenecks through data intelligence, custom software, and pragmatic automation.',
+      heroShowcase: {
+        regionLabel: 'Featured services and projects showcase',
+        serviceTypeLabel: 'Service',
+        projectTypeLabel: 'Project',
+        exploreService: 'Explore service',
+        exploreProject: 'View project',
+        previousSlide: 'Previous view',
+        nextSlide: 'Next view',
+        pauseAutoplay: 'Pause automatic sliding',
+        resumeAutoplay: 'Resume automatic sliding',
+        viewLabelPrefix: 'Show view',
+      },
       positioningTitle: 'Built around real business outcomes',
       positioningBody:
         'We combine business understanding with technical execution across three core pillars.',

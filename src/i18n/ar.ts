@@ -68,6 +68,18 @@ export const ar: TranslationDictionary = {
       headline: 'حوّل تعقيد الأعمال إلى أنظمة رقمية عملية وواضحة.',
       subheadline:
         'تتعاون نحروتك مع الأفراد ورواد الأعمال والشركات الصغيرة والمتوسطة والمؤسسات لمعالجة التحديات التشغيلية عبر ذكاء البيانات والبرمجيات المخصصة والأتمتة العملية.',
+      heroShowcase: {
+        regionLabel: 'معرض تفاعلي بين الخدمات والمشاريع المختارة',
+        serviceTypeLabel: 'خدمة',
+        projectTypeLabel: 'مشروع',
+        exploreService: 'استكشف الخدمة',
+        exploreProject: 'عرض المشروع',
+        previousSlide: 'العرض السابق',
+        nextSlide: 'العرض التالي',
+        pauseAutoplay: 'إيقاف التبديل التلقائي',
+        resumeAutoplay: 'تشغيل التبديل التلقائي',
+        viewLabelPrefix: 'عرض الشريحة',
+      },
       positioningTitle: 'حلول مصممة لنتائج أعمال ملموسة',
       positioningBody:
         'نجمع بين الفهم العميق للأعمال والتنفيذ التقني عبر ثلاث ركائز أساسية.',
