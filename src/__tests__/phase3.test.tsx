@@ -149,7 +149,7 @@ describe('Phase 3 Business Presentation', () => {
         <App />
       </MemoryRouter>,
     );
-    const serviceImages = servicesView.container.querySelectorAll('img');
+    const serviceImages = servicesView.container.querySelectorAll('main img');
     expect(serviceImages.length).toBeGreaterThanOrEqual(6);
     serviceImages.forEach((img) => {
       expect(img.getAttribute('src')).toBeTruthy();
@@ -162,7 +162,7 @@ describe('Phase 3 Business Presentation', () => {
         <App />
       </MemoryRouter>,
     );
-    const detailImages = detailView.container.querySelectorAll('img');
+    const detailImages = detailView.container.querySelectorAll('main img');
     expect(detailImages.length).toBeGreaterThanOrEqual(2);
     expect(detailView.getByRole('heading', {name: 'Related Work Examples'})).toBeInTheDocument();
     detailView.unmount();
@@ -172,7 +172,7 @@ describe('Phase 3 Business Presentation', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(solutionsView.container.querySelectorAll('img').length).toBeGreaterThanOrEqual(6);
+    expect(solutionsView.container.querySelectorAll('main img').length).toBeGreaterThanOrEqual(6);
     solutionsView.unmount();
 
     expect(PORTFOLIO_ITEMS).toHaveLength(6);
@@ -195,12 +195,21 @@ describe('Phase 3 Business Presentation', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     unmount();
 
-    render(
+    const {unmount: unmountAbout} = render(
       <MemoryRouter initialEntries={['/en/about']}>
         <App />
       </MemoryRouter>,
     );
     expect(screen.getByAltText(/Operations team reviewing structured workflow/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', {name: /Brand Identity & Logo Concepts/i}),
+    ).not.toBeInTheDocument();
+
+    const headerLogo = screen.getByRole('banner').querySelector('img');
+    expect(headerLogo?.getAttribute('src')).toContain('assets/aistudio/image_ae0f6250.png');
+    const footerLogo = screen.getByRole('contentinfo').querySelector('img');
+    expect(footerLogo?.getAttribute('src')).toContain('assets/aistudio/image_ae0f6250.png');
+    unmountAbout();
   });
 
   it('presents Arqamy mobile app launched on Google Play as a NahroTech product in EN and AR', () => {

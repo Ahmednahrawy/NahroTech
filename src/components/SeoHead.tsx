@@ -51,6 +51,7 @@ export function buildOrganizationJsonLd() {
     '@type': 'Organization',
     name: siteConfig.brandName,
     url: siteConfig.siteUrl,
+    logo: absoluteMediaUrl('assets/aistudio/image_ae0f6250.png'),
     slogan: siteConfig.sloganEn,
     ...(siteConfig.contactEmail ? {email: siteConfig.contactEmail} : {}),
   };

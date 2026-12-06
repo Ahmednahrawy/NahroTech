@@ -1,3 +1,4 @@
+import {resolveMediaUrl} from '../config/site';
 import {cn} from '../utils/cn';
 
 export type WordmarkVariant = 'auto' | 'light' | 'dark' | 'monochrome';
@@ -7,9 +8,10 @@ interface WordmarkProps {
   className?: string;
 }
 
+export const SITE_LOGO_PATH = 'assets/aistudio/image_ae0f6250.png';
+
 /**
- * Typography-first NahroTech geometric wordmark with distinctive N and T treatments
- * accented in Electric Blue (#176BCE) and Cyan (#16C7D9).
+ * NahroTech brand lockup pairing the architectural NT emblem with the geometric wordmark.
  */
 export function Wordmark({variant = 'auto', className}: WordmarkProps) {
   const baseTextClass =
@@ -31,30 +33,30 @@ export function Wordmark({variant = 'auto', className}: WordmarkProps) {
       ? 'text-current'
       : 'text-[#16C7D9]';
 
-  const barAccentClass =
-    variant === 'monochrome'
-      ? 'bg-current'
-      : 'bg-gradient-to-r from-[#176BCE] to-[#16C7D9]';
-
   return (
     <span
       dir="ltr"
       className={cn(
-        'inline-flex items-baseline font-extrabold tracking-tight text-[1.35rem] leading-none select-none whitespace-nowrap shrink-0',
+        'inline-flex items-center gap-2.5 font-extrabold tracking-tight text-[1.35rem] leading-none select-none whitespace-nowrap shrink-0',
         baseTextClass,
         className,
       )}
     >
-      <span className={cn('relative inline-block', nAccentClass)}>
-        N
-        <span
+      <span className="inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-[var(--nt-border)] bg-[#F4F7FC] shrink-0">
+        <img
+          src={resolveMediaUrl(SITE_LOGO_PATH)}
+          alt=""
           aria-hidden="true"
-          className={cn('absolute -bottom-1 start-0 end-0 h-[2.5px] rounded-full', barAccentClass)}
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover scale-[1.55]"
         />
       </span>
-      <span>ahro</span>
-      <span className={cn('relative inline-block', tAccentClass)}>T</span>
-      <span>ech</span>
+      <span className="inline-flex items-baseline">
+        <span className={nAccentClass}>N</span>
+        <span>ahro</span>
+        <span className={tAccentClass}>T</span>
+        <span>ech</span>
+      </span>
     </span>
   );
 }
