@@ -200,7 +200,11 @@ describe('Phase 3 Business Presentation', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByAltText(/Operations team reviewing structured workflow/i)).toBeInTheDocument();
+    expect(
+      screen.getByAltText(
+        /Minimalist technology studio workspace with a laptop and tablet displaying system architecture diagrams/i,
+      ),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole('heading', {name: /Brand Identity & Logo Concepts/i}),
     ).not.toBeInTheDocument();

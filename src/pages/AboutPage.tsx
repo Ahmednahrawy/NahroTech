@@ -49,11 +49,11 @@ export function AboutPage() {
                 className="group block overflow-hidden rounded-xl border border-[var(--nt-border)] bg-[var(--nt-bg)] hover:border-[#176BCE] dark:hover:border-[#16C7D9] transition-colors"
               >
                 <MediaFrame
-                  src="src/assets/images/retail_inventory_ops_1795357660077.jpg"
+                  src="src/assets/images/about_studio_architecture_1796531887619.jpg"
                   alt={
                     locale === 'ar'
-                      ? 'فريق تشغيل يراجع سجلات العمل والمخزون على جهاز لوحي'
-                      : 'Operations team reviewing structured workflow and inventory records on a tablet'
+                      ? 'مكتب عمل تقني حديث بإضاءة طبيعية يعرض حاسوباً محمولاً وجهازاً لوحياً بمخططات الأنظمة ولوحات التحليلات'
+                      : 'Minimalist technology studio workspace with a laptop and tablet displaying system architecture diagrams and navy analytics charts'
                   }
                   priority
                 />
